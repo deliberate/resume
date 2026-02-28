@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Compiled CSS (generated from SASS)
+assets/css/custom.css
+assets/css/custom.css.map
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local WP
+local-xtrabackup/
+local-site.json
+
+# WordPress
+*.log
+wp-config-local.php

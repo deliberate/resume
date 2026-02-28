@@ -1,0 +1,120 @@
+erDiagram
+
+    wp_posts {
+        BIGINT ID PK
+        VARCHAR post_title
+        LONGTEXT post_content
+        VARCHAR post_type
+        VARCHAR post_status
+        INT menu_order
+    }
+
+    wp_postmeta {
+        BIGINT meta_id PK
+        BIGINT post_id FK
+        VARCHAR meta_key
+        LONGTEXT meta_value
+    }
+
+    wp_options {
+        BIGINT option_id PK
+        VARCHAR option_name
+        LONGTEXT option_value
+    }
+
+    wp_terms {
+        BIGINT term_id PK
+        VARCHAR name
+        VARCHAR slug
+    }
+
+    wp_term_taxonomy {
+        BIGINT term_taxonomy_id PK
+        BIGINT term_id FK
+        VARCHAR taxonomy
+        BIGINT parent
+    }
+
+    wp_term_relationships {
+        BIGINT object_id FK
+        BIGINT term_taxonomy_id FK
+    }
+
+    work_history_meta["work_history (meta keys)"] {
+        TEXT company_name
+        TEXT location
+        TEXT job_title
+        DATE start_date
+        DATE end_date
+        INT sort_order
+        REPEATER achievements
+    }
+
+    project_meta["project (meta keys)"] {
+        TEXT client_name
+        LONGTEXT description
+        REPEATER collaborators
+        BIGINT related_job "FK → work_history"
+    }
+
+    testimonial_meta["testimonial (meta keys)"] {
+        TEXTAREA quote
+        TEXT author_name
+        TEXT author_role
+        BIGINT related_job "FK → work_history"
+    }
+
+    skill_meta["skill (meta keys)"] {
+        TEXTAREA description
+        INT sort_order
+        SELECT proficiency
+    }
+
+    education_meta["education (meta keys)"] {
+        TEXT institution
+        TEXT location
+        TEXT degree
+        DATE start_date
+        DATE end_date
+        REPEATER achievements
+    }
+
+    options_fields["ACF Options (Global)"] {
+        TEXT full_name
+        TEXT phone
+        EMAIL email
+        TEXTAREA address
+        TEXT tagline
+        FILE resume_pdf
+    }
+
+    skill_category["Tax: skill_category"] {
+        TERM Key_Skills
+        TERM Soft_Skills
+        TERM Technical_Skills
+    }
+
+    project_type["Tax: project_type"] {
+        TERM Freelance
+        TERM Agency
+        TERM Enterprise
+    }
+
+    wp_posts ||--o{ wp_postmeta : "has meta"
+    wp_posts ||--o{ wp_term_relationships : "tagged with"
+    wp_terms ||--|| wp_term_taxonomy : "classified by"
+    wp_term_taxonomy ||--o{ wp_term_relationships : "links to"
+
+    wp_postmeta ||--|| work_history_meta : "when post_type = work_history"
+    wp_postmeta ||--|| project_meta : "when post_type = project"
+    wp_postmeta ||--|| testimonial_meta : "when post_type = testimonial"
+    wp_postmeta ||--|| skill_meta : "when post_type = skill"
+    wp_postmeta ||--|| education_meta : "when post_type = education"
+
+    wp_options ||--|| options_fields : "ACF options page"
+
+    project_meta }o--|| work_history_meta : "related_job"
+    testimonial_meta }o--|| work_history_meta : "related_job"
+
+    skill_meta ||--o{ skill_category : "skill_category taxonomy"
+    project_meta ||--o{ project_type : "project_type taxonomy"
